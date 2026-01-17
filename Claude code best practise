@@ -1,0 +1,149 @@
+# Claude Code – Good Practices & Proven Workflow
+
+*A practical, token-conscious guide inspired by Boris Cherny (Creator of Claude Code) and community learnings.*
+
+---
+
+## Philosophy
+
+> **Simple beats clever.  
+> Planning beats iteration.  
+> Verification beats prompting.**
+
+Claude Code is most effective when treated like a highly capable junior engineer with excellent tooling—not magic. Avoid over-engineering and focus on fast feedback loops.
+
+---
+
+## 1. Core Principles
+
+### 1.1 Keep It Vanilla
+Claude Code works extremely well out of the box.
+
+**Avoid:**
+- Excessive subagents
+- Overloaded memory files
+- Complex “vibe-coded” setups
+
+**Add customization only when:**
+- You see the *same failure repeatedly*
+- The fix is short, specific, and enforceable
+
+---
+
+### 1.2 One Task, One Agent
+Each Claude session should work on **one feature or problem at a time**.
+
+**Why this matters**
+- Cleaner context
+- Easier rollback
+- Better plans
+- Fewer compaction issues
+
+**Best practice**
+- Separate git checkouts (or worktrees) per agent
+- Never let multiple agents modify the same files
+
+---
+
+### 1.3 Planning Is the Highest-Leverage Step
+Most successful sessions start in **Plan Mode**.
+
+**Recommended flow**
+1. Enter Plan Mode (`Shift + Tab` twice)
+2. Iterate until the plan is solid
+3. Switch to auto-accept edits
+4. Let Claude implement in one shot
+
+> A good plan often results in a 1-shot PR.
+
+---
+
+## 2. Running Multiple Claude Sessions
+
+### 2.1 Parallelism (Without Chaos)
+
+A realistic non-employee setup:
+- 2–3 Claude Code sessions in terminal
+- 1–2 sessions in claude.ai/code
+
+**Rules**
+- One task per session
+- Restart sessions aggressively when stuck
+- Abandon ~10–20% of sessions without guilt
+
+---
+
+### 2.2 Terminal ↔ Web Handoff
+Claude sessions can be teleported between environments.
+
+- Terminal → Web: `&`
+- Web → Terminal: `--teleport`
+
+**Use web/mobile sessions for**
+- Long-running tasks
+- Reduced steering
+- Passive monitoring
+
+---
+
+## 3. CLAUDE.md – How to Use It Correctly
+
+### 3.1 What CLAUDE.md Is For
+`CLAUDE.md` is **not documentation**.
+
+It is a **list of mistakes Claude must not repeat**.
+
+**Good content**
+- Repeated architectural mistakes
+- Security / permission pitfalls
+- Style or formatting rules
+- Clear “never do X, always do Y” rules
+
+**Bad content**
+- Generic coding standards
+- Long explanations
+- Things Claude already knows
+
+> If Claude does something wrong twice — add it.
+
+---
+
+### 3.2 Keep It Small
+Community consensus:
+- **Under 200 lines**
+- Short bullet points
+- Ruthlessly prune
+
+Large files:
+- Burn context
+- Reduce instruction compliance
+- Increase auto-compaction risk
+
+---
+
+### 3.3 Team Usage
+- Shared `CLAUDE.md` checked into git
+- Anyone can update it
+- Add fixes during code review
+- Treat it as compounding engineering knowledge
+
+---
+
+## 4. Slash Commands (a.k.a. Skills)
+
+> **Skills = Slash Commands**  
+> The terms are interchangeable.
+
+### 4.1 When to Create a Slash Command
+Create one if you:
+- Repeat the same workflow many times a day
+- Want Claude to invoke it autonomously
+- Want to reduce repeated prompting
+
+Examples:
+- `/commit-push-pr`
+- `/verify`
+- `/run-tests`
+- `/cleanup`
+
+Commands live in:
